@@ -1,0 +1,752 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --poe-bg: #0c0908;
+  --poe-bg-gradient: radial-gradient(ellipse at top, #1e1612 0%, #080605 100%);
+  --poe-panel-bg: #15110f;
+  --poe-panel-border: #7e6949;
+  --poe-panel-border-muted: #3a2e1f;
+  --poe-gold: #cfaa6e;
+  --poe-gold-bright: #ebd2a4;
+  --poe-gold-dark: #503f29;
+  --poe-text: #cfc6b8;
+  --poe-text-muted: #83796d;
+  --poe-text-dark: #534b41;
+  --poe-normal: #cfcfcf;
+  --poe-magic: #3f6bb6;
+  --poe-rare: #d3b139;
+  --poe-unique: #af6025;
+  --poe-life-red: #8e1515;
+  --poe-life-red-glow: #e02828;
+  --poe-mana-blue: #114185;
+  --poe-mana-blue-glow: #2177f3;
+  --poe-gem-green: #145e34;
+  --poe-gem-green-glow: #26cc74;
+  --poe-corrupted-red: #9c1515;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--poe-bg);
+  background-image: var(--poe-bg-gradient);
+  color: var(--poe-text);
+  font-family: 'Spectral', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #080605;
+  border-left: 1px solid var(--poe-panel-border-muted);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--poe-gold-dark);
+  border: 3px solid #080605;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--poe-panel-border);
+}
+.poe-top-utility {
+  background-color: #060504;
+  border-bottom: 1px solid var(--poe-panel-border-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 2rem;
+  font-size: 0.75rem;
+  height: 32px;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 1px;
+}
+.poe-top-utility .utility-links a {
+  color: #a4998c;
+  text-decoration: none;
+  margin-right: 18px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.poe-top-utility .utility-links a:hover {
+  color: var(--poe-gold-bright);
+}
+.poe-top-utility .utility-flags span {
+  margin-left: 8px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.poe-top-utility .utility-flags span:hover {
+  opacity: 1;
+}
+.poe-site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.5rem;
+  background: linear-gradient(180deg, rgba(6,5,4,0.8) 0%, rgba(6,5,4,0) 100%);
+  position: relative;
+}
+.poe-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.poe-logo-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px double var(--poe-panel-border);
+  background: radial-gradient(circle, #221a14 0%, #0c0908 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 15px rgba(207,170,110,0.2);
+  position: relative;
+  z-index: 2;
+}
+.poe-logo-circle .logo-title {
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: #fff;
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 8px rgba(207,170,110,0.5);
+}
+.poe-logo-circle .logo-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  color: var(--poe-gold);
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+.poe-nav-bar {
+  width: 100%;
+  max-width: 1100px;
+  background: #110d0a;
+  border: 3px double var(--poe-panel-border);
+  border-left: none;
+  border-right: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  z-index: 1;
+}
+.poe-nav-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 52px;
+}
+.poe-nav-button {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--poe-text);
+  text-decoration: none;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 28px;
+  letter-spacing: 1px;
+  transition: all 0.25s ease;
+  border-left: 1px solid rgba(126,105,73,0.15);
+  border-right: 1px solid rgba(126,105,73,0.15);
+  text-shadow: 1px 1px 2px #000;
+  position: relative;
+  background: linear-gradient(180deg, #181310 0%, #0c0908 100%);
+}
+.poe-nav-button:hover {
+  background: linear-gradient(180deg, #851c09 0%, #440a02 100%);
+  color: #fff;
+  text-shadow: 0 0 5px var(--poe-gold-bright);
+  box-shadow: inset 0 0 10px rgba(235,210,164,0.15);
+}
+.poe-nav-button.router-link-active {
+  background: linear-gradient(180deg, #99230d 0%, #4c0b02 100%);
+  color: #fff;
+  border-bottom: 2px solid var(--poe-gold);
+  text-shadow: 0 0 8px var(--poe-gold-bright);
+}
+.poe-main-container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  flex: 1;
+  width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cinzel', serif;
+  color: var(--poe-gold);
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9), 0 0 5px rgba(207, 170, 110, 0.2);
+  letter-spacing: 1.5px;
+}
+.poe-supporter-banner {
+  background: linear-gradient(135deg, #1c140f 0%, #0f0b09 100%);
+  border: 2px solid var(--poe-panel-border);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.8), inset 0 0 25px rgba(207,170,110,0.15);
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+.poe-supporter-banner::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle, rgba(207,170,110,0.08) 0%, transparent 80%);
+  pointer-events: none;
+}
+.poe-supporter-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.4), 0 0 15px rgba(207,170,110,0.2);
+}
+.poe-supporter-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--poe-gold);
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+.poe-panel {
+  background-color: var(--poe-panel-bg);
+  border: 2px solid var(--poe-panel-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+  padding: 0;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+.poe-panel-header {
+  background: linear-gradient(90deg, #320c09 0%, #611913 50%, #320c09 100%);
+  border-bottom: 1px solid var(--poe-panel-border);
+  padding: 10px 16px;
+  text-align: center;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+}
+.poe-panel-header h3 {
+  color: var(--poe-gold-bright);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 4px rgba(235,210,164,0.4);
+}
+.poe-panel-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.poe-table-container {
+  overflow-x: auto;
+  border: 1px solid var(--poe-panel-border-muted);
+  background: #0d0a09;
+}
+.poe-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.poe-table th {
+  font-family: 'Cinzel', serif;
+  color: var(--poe-gold);
+  border-bottom: 2px solid var(--poe-panel-border);
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  background: #14100e;
+  letter-spacing: 1px;
+}
+.poe-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(126, 105, 73, 0.1);
+  font-size: 0.9rem;
+  color: var(--poe-text);
+  font-family: 'Montserrat', sans-serif;
+}
+.poe-table tr:hover td {
+  background: rgba(126, 105, 73, 0.08);
+  color: #fff;
+}
+.poe-form-group {
+  margin-bottom: 1.5rem;
+}
+.poe-label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  color: var(--poe-gold);
+  margin-bottom: 0.6rem;
+  letter-spacing: 1px;
+}
+.poe-input, .poe-select {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: #080605;
+  border: 1px solid var(--poe-panel-border-muted);
+  color: var(--poe-text);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+  border-radius: 0;
+}
+.poe-input:focus, .poe-select:focus {
+  outline: none;
+  border-color: var(--poe-panel-border);
+  box-shadow: 0 0 12px rgba(207, 170, 110, 0.2), inset 0 0 5px rgba(0,0,0,0.8);
+  background-color: #0e0b0a;
+}
+.poe-input.is-invalid, .poe-select.is-invalid {
+  border-color: var(--poe-corrupted-red);
+  box-shadow: 0 0 8px rgba(156, 21, 21, 0.3);
+}
+.poe-input.is-valid, .poe-select.is-valid {
+  border-color: var(--poe-gem-green);
+  box-shadow: 0 0 8px rgba(20, 94, 52, 0.3);
+}
+.poe-error-msg {
+  font-size: 0.8rem;
+  color: #f66a6a;
+  margin-top: 0.3rem;
+  display: block;
+  font-style: italic;
+}
+.poe-btn {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  background: linear-gradient(180deg, #1b1613 0%, #0d0a08 100%);
+  border: 1px solid var(--poe-panel-border);
+  color: var(--poe-gold);
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.poe-btn:hover:not(:disabled) {
+  border-color: var(--poe-gold-bright);
+  color: var(--poe-gold-bright);
+  background: linear-gradient(180deg, #2a221d 0%, #15100c 100%);
+  box-shadow: 0 0 12px rgba(235, 210, 164, 0.25);
+}
+.poe-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.poe-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.poe-btn-primary {
+  border: 1px solid #488737;
+  background: linear-gradient(180deg, #1f6424 0%, #0c330f 100%);
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+  box-shadow: 0 0 10px rgba(31,100,36,0.3);
+}
+.poe-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #29822f 0%, #0f4013 100%);
+  border-color: #64b84e;
+  box-shadow: 0 0 15px rgba(41,130,47,0.5);
+  color: #fff;
+}
+.poe-btn-danger {
+  border-color: var(--poe-corrupted-red);
+  color: #ff8484;
+  background: linear-gradient(180deg, #440d0d 0%, #1c0505 100%);
+}
+.poe-btn-danger:hover:not(:disabled) {
+  border-color: #ff4444;
+  color: #fff;
+  background: linear-gradient(180deg, #641313 0%, #290707 100%);
+  box-shadow: 0 0 12px rgba(156,21,21,0.4);
+}
+.poe-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem 0;
+  width: 100%;
+}
+.poe-divider::before, .poe-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--poe-panel-border-muted) 50%, transparent);
+}
+.poe-divider-center {
+  width: 10px;
+  height: 10px;
+  background: #15110f;
+  border: 1px solid var(--poe-panel-border);
+  transform: rotate(45deg);
+  margin: 0 10px;
+  box-shadow: 0 0 4px var(--poe-gold);
+}
+.poe-gem-toggle {
+  display: flex;
+  background-color: #080605;
+  border: 1px solid var(--poe-panel-border-muted);
+  position: relative;
+  padding: 4px;
+  width: 100%;
+}
+.poe-gem-option {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: var(--poe-text-muted);
+  cursor: pointer;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+.poe-gem-option.active {
+  color: #fff;
+  font-weight: bold;
+}
+.poe-gem-slider {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  background: linear-gradient(135deg, #124d26 0%, #072511 100%);
+  border: 1px solid var(--poe-gem-green);
+  box-shadow: 0 0 8px rgba(38, 204, 116, 0.3);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 1;
+}
+.poe-gem-toggle.sell-active .poe-gem-slider {
+  transform: translateX(100%);
+  background: linear-gradient(135deg, #6c1212 0%, #350808 100%);
+  border-color: var(--poe-corrupted-red);
+  box-shadow: 0 0 8px rgba(179, 25, 25, 0.4);
+}
+.orb-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 1.5rem 0;
+  gap: 20px;
+}
+.poe-orb-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.poe-orb-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  color: var(--poe-gold);
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+.poe-orb {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--poe-panel-border);
+  box-shadow: 
+    0 8px 20px rgba(0,0,0,0.8),
+    inset 0 10px 20px rgba(255,255,255,0.05),
+    inset 0 -10px 20px rgba(0,0,0,0.9);
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+.poe-orb-glass {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 60%, rgba(0,0,0,0.5) 100%);
+  z-index: 4;
+  pointer-events: none;
+}
+.poe-orb-highlight {
+  position: absolute;
+  top: 10px; left: 16px;
+  width: 30px; height: 12px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  filter: blur(1px);
+  z-index: 5;
+}
+.poe-orb-liquid {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 70%;
+  z-index: 2;
+  transition: height 1s ease-in-out;
+}
+.poe-orb.life .poe-orb-liquid {
+  background: linear-gradient(0deg, #320303 0%, var(--poe-life-red) 70%, #ca2222 100%);
+  box-shadow: inset 0 0 15px rgba(255, 0, 0, 0.4);
+}
+.poe-orb.mana .poe-orb-liquid {
+  background: linear-gradient(0deg, #01142d 0%, var(--poe-mana-blue) 70%, #3174db 100%);
+  box-shadow: inset 0 0 15px rgba(0, 0, 255, 0.4);
+}
+.poe-orb-wave {
+  position: absolute;
+  top: -24px; left: -50%;
+  width: 200%; height: 32px;
+  border-radius: 40%;
+  animation: slosh 7s infinite linear;
+  z-index: 3;
+}
+.poe-orb.life .poe-orb-wave { background: rgba(142, 21, 21, 0.9); }
+.poe-orb.mana .poe-orb-wave { background: rgba(17, 65, 133, 0.9); }
+
+@keyframes slosh {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.poe-orb-value {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  color: #fff;
+  text-shadow: 2px 2px 3px #000, -1px -1px 3px #000, 1px -1px 3px #000, -1px 1px 3px #000;
+  font-weight: 700;
+}
+.poe-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.2s ease-out;
+}
+.poe-modal {
+  width: 90%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: var(--poe-panel-bg);
+  border: 2px solid var(--poe-panel-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
+  animation: scaleIn 0.2s ease-out;
+}
+.poe-modal-header {
+  background: linear-gradient(90deg, #320c09 0%, #611913 50%, #320c09 100%);
+  border-bottom: 1px solid var(--poe-panel-border);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.poe-modal-header h2 {
+  color: var(--poe-gold-bright);
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+}
+.poe-modal-close {
+  background: none;
+  border: none;
+  color: var(--poe-gold-bright);
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.poe-alert {
+  padding: 14px 18px;
+  border-left: 4px solid;
+  margin-bottom: 1.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.poe-alert-success {
+  background: rgba(20, 94, 52, 0.1);
+  border-color: var(--poe-gem-green);
+  color: #caebd5;
+}
+.poe-alert-danger {
+  background: rgba(156, 21, 21, 0.1);
+  border-color: var(--poe-corrupted-red);
+  color: #ffb7b7;
+}
+.rarity-normal { color: var(--poe-normal); }
+.rarity-magic { color: #5a8fee; text-shadow: 0 0 4px rgba(90, 143, 238, 0.4); }
+.rarity-rare { color: var(--poe-rare); text-shadow: 0 0 4px rgba(211, 177, 57, 0.4); }
+.rarity-unique { color: #ff7c1a; text-shadow: 0 0 5px rgba(255, 124, 26, 0.5); }
+.rarity-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  border: 1px solid currentColor;
+  background: rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.5px;
+}
+.poe-item-tooltip {
+  background: #090706;
+  border: 2px solid var(--poe-panel-border);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+  padding: 16px;
+  font-family: 'Spectral', serif;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.poe-item-title {
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+.poe-tooltip-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--poe-panel-border) 50%, transparent);
+  margin: 10px 0;
+}
+.poe-tooltip-property {
+  color: var(--poe-text-muted);
+  margin-bottom: 4px;
+}
+.poe-tooltip-property span {
+  color: #fff;
+}
+.poe-tooltip-flavor {
+  font-style: italic;
+  color: var(--poe-gold-bright);
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+.poe-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.poe-crafted-mod {
+  color: #88d1ec;
+  font-style: italic;
+  text-shadow: 0 0 3px rgba(136, 209, 236, 0.3);
+}
+
+.poe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--poe-panel-border);
+  padding-bottom: 1rem;
+}
+.poe-header p {
+  color: var(--poe-text-muted);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+@media (max-width: 1024px) {
+  .poe-main-container {
+    padding: 0 1rem;
+    margin: 1.5rem auto;
+  }
+  .poe-nav-button {
+    padding: 0 16px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .poe-logo-circle {
+    width: 110px;
+    height: 110px;
+  }
+  .poe-logo-circle .logo-title {
+    font-size: 0.95rem;
+  }
+  .poe-logo-circle .logo-subtitle {
+    font-size: 0.7rem;
+  }
+  .poe-nav-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 6px 0;
+  }
+  .poe-nav-button {
+    padding: 8px 12px;
+    height: auto;
+    width: 50%;
+    justify-content: center;
+    border: 1px solid rgba(126,105,73,0.1);
+  }
+  .poe-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .poe-header button {
+    width: 100%;
+  }
+  .poe-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .orb-container {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+}
+
+@media (max-width: 480px) {
+  .poe-top-utility {
+    padding: 4px 1rem;
+    font-size: 0.65rem;
+    height: auto;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .poe-nav-button {
+    width: 100%;
+  }
+  .orb-container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .poe-supporter-title {
+    font-size: 1.5rem;
+  }
+  .poe-supporter-subtitle {
+    font-size: 0.8rem;
+  }
+  .poe-modal {
+    width: 95%;
+  }
+  .poe-gem-option {
+    font-size: 0.75rem;
+    padding: 8px;
+  }
+}

@@ -1,0 +1,6 @@
+@CryptoPortfolioApp.Backend_HostAddress = http://localhost:5010
+
+GET {{CryptoPortfolioApp.Backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
